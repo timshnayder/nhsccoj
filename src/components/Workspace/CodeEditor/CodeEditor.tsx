@@ -106,10 +106,10 @@ public class Main {
         }
         // console.log("Options:")
         // console.log(options);
-        return await Axios.post(`https://nhscc.dsoft.pro/submissions/batch?base64_encoded=true`, options)
+        return await Axios.post(`https://judge.shnayder.ca/submissions/batch?base64_encoded=true`, options)
     }
     const getOutput = async (tokens:any)=>{
-        let url = `https://nhscc.dsoft.pro/submissions/batch?tokens=`;
+        let url = `https://judge.shnayder.ca/submissions/batch?tokens=`;
         url += tokens.data[0].token
         for(let i = 1; i < numTestCases; i++){
             url += (","+tokens.data[i].token)

@@ -5,8 +5,11 @@ import type { AppProps } from 'next/app';
 import Head from "next/head";
 import { RecoilRoot } from 'recoil';
 import { ToastContainer } from 'react-toastify';
+import { useRequireEmailVerification } from '@/hooks/useRequireEmailVerification';
 
 export default function App({ Component, pageProps }: AppProps) {
+	useRequireEmailVerification();
+
 	return (
 		<RecoilRoot>
 			<Head>

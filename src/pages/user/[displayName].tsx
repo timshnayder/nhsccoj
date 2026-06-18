@@ -1,6 +1,7 @@
 /// Imports
 // Components 
 import Navbar from '@/components/Navbar/Navbar'; 
+import useHasMounted from '@/hooks/useHasMounted';
 
 // Modules
 import React from 'react'; // React
@@ -20,6 +21,9 @@ type ProblemPageProps = { // Creates type based on Util Params
 };
 
 const ProblemPage: React.FC<ProblemPageProps> = ({ user }) => { // Func
+    const hasMounted = useHasMounted();
+    if (!hasMounted) return null;
+
     if(!user){ // If there is no problem:
         return <div>User not found</div> // Change page to 404 page
     }

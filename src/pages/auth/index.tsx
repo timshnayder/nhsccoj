@@ -19,8 +19,8 @@ const AuthPage:React.FC<AuthPageProps> = () => {
     const [pageLoading,setPageLoading] = useState(true);
 
     useEffect(()=>{
-        if(user) router.push("/");
-        if(!loading && !user) setPageLoading(false);
+        if(user && user.emailVerified) router.push("/");
+        if(!loading && (!user || !user.emailVerified)) setPageLoading(false);
     }, [user,router,loading])
     
     if(pageLoading) return null;

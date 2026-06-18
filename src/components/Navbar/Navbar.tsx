@@ -10,7 +10,6 @@ import { useSetRecoilState } from "recoil";
 import { authModelState } from "@/atoms/authModelAtom";
 import router, { useRouter } from "next/router";
 import { useAuthState } from "react-firebase-hooks/auth";
-import { CgProfile } from "react-icons/cg";
 import Logout from "@/components/Buttons/Logout"
 import Image from "next/image"
 import { BsList, BsPencil } from "react-icons/bs";
@@ -81,12 +80,11 @@ const Navbar:React.FC<NavbarProps> = ({problemPage}) => {
                         </div>
                     )}
                     
-                    {user && (
+                    {user && user.emailVerified && displayName !== "404" && (
                         <Link href={`/user/${displayName}`} className = "group relative justify-right py-2 flex">
-                        <CgProfile font-size={"36"} />
-                        <div className="absolute top-10 left-2/4 -translate-x-2/4 mx-auto bg-black text-white p-2 rounded shadow-lg z-auto group-hover:scale-100 scale-0 transition-all duration-300 ease-in-out">
-                            <p className="text-sm z-10">{displayName}</p>
-                        </div>
+                            <div className='w-9 h-9 rounded-lg bg-gradient-to-tr from-nice-pink to-dark-periwinkle flex items-center justify-center font-bold text-white text-base shadow-md shadow-nice-pink/20 select-none transition duration-200 hover:opacity-90'>
+                                {displayName.charAt(0).toUpperCase()}
+                            </div>
                         </Link>
                     )}
                     {user && <Logout/>}

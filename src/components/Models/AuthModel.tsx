@@ -2,6 +2,9 @@ import React, { useEffect } from "react";
 import Login from './Login';
 import Signup from './Signup';
 import ResetPassword from './ResetPassword';
+import VerifyEmail from './VerifyEmail';
+import { useAuthState } from 'react-firebase-hooks/auth';
+import { auth } from '@/firebase/firebase';
 import { IoIosCloseCircle } from "react-icons/io";
 
 import { authModelState } from '@/atoms/authModelAtom';
@@ -15,6 +18,7 @@ const AuthModel:React.FC<AuthModelProps> = () => {
     const authModel = useRecoilValue(authModelState);
 	const closeModel = useCloseModel();
 	const setAuthModelState = useSetRecoilState(authModelState);
+	const [user] = useAuthState(auth);
 
 	// const type = "login";
 	// setAuthModelState((prev) => ({...prev, type}));
@@ -33,7 +37,15 @@ const AuthModel:React.FC<AuthModelProps> = () => {
 							<IoIosCloseCircle className="h-6 w-6" />
 							</button> */}
 						</div>
-						{authModel.type ==="login" ? <Login/> : authModel.type === "register" ? <Signup/> : <ResetPassword/>}
+						{user && !user.emailVerified ? (
+							<VerifyEmail />
+						) : authModel.type === "login" ? (
+							<Login />
+						) : authModel.type === "register" ? (
+							<Signup />
+						) : (
+							<ResetPassword />
+						)}
 					</div>
 				</div>
 			</div>

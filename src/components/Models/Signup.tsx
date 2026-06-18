@@ -7,6 +7,7 @@ import { auth, firestore } from "@/firebase/firebase";
 import { useRouter } from "next/router";
 import { toast } from 'react-toastify';
 import { collection, doc, getDocs, query, setDoc, where } from 'firebase/firestore';
+import { sendEmailVerification } from "firebase/auth";
 type SignupProps = {};
 
 const Signup:React.FC<SignupProps> = () => {
@@ -59,6 +60,15 @@ createUserWithEmailAndPassword,
 
             const newUser = await createUserWithEmailAndPassword(inputs.email, inputs.password);
             if(!newUser) return;
+
+            // Send email verification
+            await sendEmailVerification(newUser.user);
+            toast.success("Verification email sent! Please check your inbox.", {
+                position: 'top-center',
+                autoClose: 5000,
+                theme: 'dark'
+            });
+
             const userData = {
                 uid: newUser.user.uid,
                 email: newUser.user.email,
@@ -73,7 +83,7 @@ createUserWithEmailAndPassword,
                 language: "cpp",
             }
             await setDoc(doc(firestore,"users", userData.uid), userData)
-            router.push("/");
+            router.push("/auth");
         } catch(error:any){
             toast.error(error.message,{position:"top-center"})
         }finally{

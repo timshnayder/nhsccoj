@@ -163,7 +163,7 @@ button{
   animation: rotate4 2s linear infinite;
  }
  
- circle {
+ .spinner circle {
   fill: none;
   stroke: hsl(214, 97%, 59%);
   stroke-width: 2;
